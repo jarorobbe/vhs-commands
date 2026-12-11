@@ -1,0 +1,39 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import Button from "../../ui/Button.astro";
+import Field from "../../ui/Field.astro";
+import Panel from "../../ui/Panel.astro";
+---
+
+<Shell title="Finance">
+  <Panel title="Savings goal">
+    <form id="goal" class="max-w-xl space-y-5">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <Field id="target" label="Target amount" type="number" min="0.01" step="0.01" required />
+        <Field id="saved" label="Already saved" type="number" min="0" step="0.01" required />
+      </div>
+      <Button type="submit">Calculate remaining</Button>
+      <output for="target saved" class="block font-mono"></output>
+    </form>
+  </Panel>
+</Shell>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#goal")!;
+  const target = form.querySelector<HTMLInputElement>("#target")!;
+  const saved = form.querySelector<HTMLInputElement>("#saved")!;
+  const result = form.querySelector("output")!;
+  form.addEventListener("input", () => {
+    result.value = "";
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const remaining = Math.max(0, target.valueAsNumber - saved.valueAsNumber);
+    result.value = remaining
+      ? remaining.toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }) + " left to save"
+      : "Goal reached";
+  });
+</script>

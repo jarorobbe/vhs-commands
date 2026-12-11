@@ -1,0 +1,4 @@
+{
+  "ignorePatterns": ["dist", ".astro", "package-lock.json"],
+  "astro": true
+}

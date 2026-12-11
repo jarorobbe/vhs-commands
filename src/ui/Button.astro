@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+type Props = HTMLAttributes<"button">;
+const { type = "button", class: extra, ...attrs } = Astro.props;
+---
+
+<button
+  type={type}
+  class:list={[
+    "cursor-pointer rounded bg-ink px-5 py-3 font-medium text-paper hover:bg-black disabled:cursor-default disabled:opacity-50",
+    extra,
+  ]}
+  {...attrs}
+>
+  <slot />
+</button>

@@ -1,0 +1,26 @@
+---
+import Shell from "../layouts/Shell.astro";
+import { tools } from "../tools";
+---
+
+<Shell title="Command center">
+  <h2 class="mb-3 font-mono text-xs font-semibold tracking-widest uppercase">Tools</h2>
+  <ul class="border-t-2 border-ink">
+    {tools.map((tool) => (
+      <li class="border-b border-rule">
+        <a
+          class="group flex items-center justify-between py-6 text-3xl font-medium"
+          href={tool.href}
+        >
+          {tool.name}
+          <span
+            aria-hidden="true"
+            class="grid size-11 place-items-center rounded-full bg-accent text-xl transition-transform group-hover:translate-x-1"
+          >
+            →
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Shell>
