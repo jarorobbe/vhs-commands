@@ -1,0 +1,22 @@
+{
+  "name": "@vhs/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./Button.astro": "./src/Button.astro",
+    "./Field.astro": "./src/Field.astro",
+    "./Panel.astro": "./src/Panel.astro",
+    "./styles.css": "./src/global.css"
+  },
+  "scripts": {
+    "lint": "oxlint"
+  },
+  "devDependencies": {
+    "@vhs/oxlint-config": "*"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  }
+}

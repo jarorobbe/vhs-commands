@@ -1,4 +1,12 @@
 {
-  "ignorePatterns": ["dist", ".astro", "package-lock.json"],
+  "ignorePatterns": [
+    "dist",
+    ".astro",
+    ".turbo",
+    "test-results",
+    "playwright-report",
+    "package-lock.json",
+    "MONOREPO-HANDOVER.md"
+  ],
   "astro": true
 }

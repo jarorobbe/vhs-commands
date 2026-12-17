@@ -1,0 +1,24 @@
+{
+  "name": "@vhs/commands",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "preview": "astro preview --port 4321",
+    "build": "astro build",
+    "lint": "oxlint",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@vhs/ui": "*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vhs/oxlint-config": "*",
+    "@vhs/typescript-config": "*",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

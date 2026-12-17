@@ -1,0 +1,8 @@
+{
+  "name": "@vhs/typescript-config",
+  "version": "0.0.0",
+  "private": true,
+  "peerDependencies": {
+    "astro": "^7.4.14"
+  }
+}

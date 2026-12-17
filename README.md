@@ -1,58 +1,57 @@
 # VHS Commands
 
-A self-hosted collection of personal tools. Finance includes a savings goal calculator that runs in the browser.
+A self-hosted collection of personal tools. The launcher serves static HTML and Finance runs its savings goal calculator in the browser.
 
-Use one Astro project with static HTML output. Each tool owns a route and shares the same layout and CSS. Build once and serve the contents of `dist/` from a web server. The static site needs no JavaScript runtime on the server.
+## Local development
 
-## Run locally
+Use Node.js 24.12 or newer and npm 11.16. Run `npm ci` at the root to install the workspaces and activate Husky.
 
-Use Node.js 24.12 or newer and npm. Run `npm ci` to install dependencies and activate Husky, then `npm run dev` to start Astro. Run `npm run build` and `npm run preview` to check the static site locally. Deploy the contents of `dist/` to your web server.
+| Command                | Purpose                                           |
+| ---------------------- | ------------------------------------------------- |
+| `npm run dev`          | Start all three Astro dev servers                 |
+| `npm run build`        | Build static output for all three apps            |
+| `npm run lint`         | Run Oxlint across the workspaces                  |
+| `npm run format:check` | Check root formatting with Oxfmt                  |
+| `npm run format`       | Apply formatting                                  |
+| `npm run check`        | Run Astro type checks                             |
+| `npm run test:e2e`     | Build the playground and run its Playwright tests |
 
-## Layout
+During development, open `http://localhost:4321/` for the launcher, `http://localhost:4322/finance/` for Finance or `http://localhost:4323/` for the playground. Install Playwright's Chromium headless shell with `PLAYWRIGHT_SKIP_BROWSER_GC=1 npm exec --workspace @vhs/playground -- playwright install chromium --only-shell`. The visual baseline uses bundled headless Chromium on Apple silicon macOS 27.2.1 at an 800 × 640 viewport. The functional checks run on all supported Playwright platforms.
 
-```text
-src/
-  pages/
-    index.astro          # Launcher at /
-    finance/
-      index.astro        # Finance at /finance/
-  layouts/
-    Shell.astro          # Document, navigation and page heading
-  ui/
-    Button.astro
-    Field.astro
-    Panel.astro
-  styles/
-    global.css           # Tailwind import, theme tokens and base styles
-  tools.ts               # List of tool names and paths
+Husky runs lint and formatting checks before commits. Commit messages follow Conventional Commits, for example `feat(finance): add transaction filters`.
+
+## Workspaces
+
+| Location                     | Responsibility                                 |
+| ---------------------------- | ---------------------------------------------- |
+| `apps/commands`              | Launcher and registry in `src/tools.ts`        |
+| `apps/finance`               | Savings calculator                             |
+| `apps/playground`            | Shared UI examples and Playwright coverage     |
+| `packages/ui`                | Button, Field, Panel and shared Tailwind theme |
+| `packages/typescript-config` | Shared TypeScript base and Astro presets       |
+| `packages/oxlint-config`     | Shared Oxlint rules                            |
+
+Apps import Astro components from `@vhs/ui` and load `@vhs/ui/styles.css` once. The shared stylesheet scans its component sources with Tailwind's `@source`.
+
+## Serve both apps
+
+Publish the contents of `apps/commands/dist/` at `/` and the contents of `apps/finance/dist/` at `/finance/` on the same origin. Finance's Astro base is `/finance`, so its generated assets resolve under `/finance/_astro/`.
+
+After `npm run build`, stage both static outputs to exercise navigation on one origin:
+
+```sh
+preview_dir="$(mktemp -d)"
+mkdir "$preview_dir/finance"
+cp -R apps/commands/dist/. "$preview_dir/"
+cp -R apps/finance/dist/. "$preview_dir/finance/"
+python3 -m http.server 8080 --bind 127.0.0.1 --directory "$preview_dir"
 ```
 
-The launcher and navigation read the same short list in `tools.ts`. Astro derives routes from filenames. The list controls visibility and order.
+Open `http://127.0.0.1:8080/` and follow the Finance link. The VHS Commands brand in Finance returns to the launcher.
 
 ## Add a tool
 
-1. Create `src/pages/notes/index.astro` and wrap its content in `Shell`.
-2. Add `{ name: "Notes", href: "/notes/" }` to `tools.ts`.
-
-Keep tool-specific styles and browser scripts in the page initially. If a tool grows, move its helpers and components to `src/tools/notes/`. Promote a component to `ui/` when another tool needs it.
-
-## Development tooling
-
-Use one root configuration for all tools. Use Oxlint for linting, Oxfmt for formatting, and Husky to run the Git hooks.
-
-- `pre-commit` runs Oxlint and checks formatting with `oxfmt --check`. Run `npm run format` to apply formatting fixes.
-- `commit-msg` runs commitlint with `@commitlint/config-conventional` against Git's message file. For example, `feat(finance): add transaction filters`.
-
-## Shared UI
-
-Compile Tailwind CSS during the Astro build. Import `global.css` once in `Shell.astro` so every tool gets the same styles without browser-side JavaScript. Define shared colors, spacing, type sizes and radii in Tailwind's `@theme` block.
-
-Use utilities directly for page layout. Keep control styles inside shared Astro components so a change to a button or field reaches every tool. Start with native controls. Use Button for actions, Field for a label, control and optional help or error text, and Panel for a titled section. Keep fetching and tool-specific data out of these components.
-
-## Loading data
-
-Render navigation, headings, controls and table headers at build time. Reserve space for results. Only pages that need live data load a browser script. Start the request as soon as the page is ready and update just the results region.
-
-For example, the finance page can show the date filter and transaction headers immediately while fetching `/api/finance/transactions`. Show a loading state, an empty state for zero transactions, and a retry action on failure. Never display a zero balance as a loading placeholder.
-
-Add a small same-origin API when the first tool needs private data or persistent writes. Keep credentials and personal records out of the static build. Rebuild to publish UI changes. Data changes require no rebuild.
+1. Create a workspace under `apps/` using Finance as a template. Give it a unique package name, development port and Astro base path.
+2. Keep the tool's pages, app settings and browser code in that workspace. Import shared controls and styles from `@vhs/ui`.
+3. Add the tool's name and public path to `apps/commands/src/tools.ts`.
+4. Run `npm install` at the root to update the shared lockfile and mount the new app's static output at its base path.
