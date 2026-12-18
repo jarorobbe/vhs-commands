@@ -1,0 +1,7 @@
+{
+  "versionGroups": [{ "dependencyTypes": ["local"], "isIgnored": true }],
+  "semverGroups": [
+    { "dependencyTypes": ["prod"], "range": "" },
+    { "dependencyTypes": ["dev"], "range": "~" }
+  ]
+}

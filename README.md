@@ -18,7 +18,9 @@ Use Node.js 24.12 or newer and npm 11.16. Run `npm ci` at the root to install th
 
 During development, open `http://localhost:4321/` for the launcher, `http://localhost:4322/finance/` for Finance or `http://localhost:4323/` for the playground. Install Playwright's Chromium headless shell with `PLAYWRIGHT_SKIP_BROWSER_GC=1 npm exec --workspace @vhs/playground -- playwright install chromium --only-shell`. The visual baseline uses bundled headless Chromium on Apple silicon macOS 27.2.1 at an 800 × 640 viewport. The functional checks run on all supported Playwright platforms.
 
-Husky runs lint and formatting checks before commits. Commit messages follow Conventional Commits, for example `feat(finance): add transaction filters`.
+Husky runs Syncpack, lint and formatting checks before commits. Commit messages follow Conventional Commits, for example `feat(finance): add transaction filters`.
+
+Use exact versions in `dependencies` and tilde ranges in `devDependencies`. Peer dependencies keep compatibility ranges. Run `npm run deps:check` to validate the manifests or `npm run deps:fix` to fix them, then run `npm install` to refresh the lockfile.
 
 ## Workspaces
 

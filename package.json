@@ -14,16 +14,19 @@
     "format:check": "oxfmt --check",
     "prepare": "husky",
     "check": "turbo run check",
-    "test:e2e": "turbo run test:e2e"
+    "test:e2e": "turbo run test:e2e",
+    "deps:check": "syncpack lint",
+    "deps:fix": "syncpack fix"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
-    "husky": "^9.1.7",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "prettier-plugin-astro": "^1.1.2",
-    "turbo": "^2.10.12"
+    "@commitlint/cli": "~21.3.0",
+    "@commitlint/config-conventional": "~21.3.0",
+    "husky": "~9.1.7",
+    "oxfmt": "~0.82.0",
+    "oxlint": "~1.97.0",
+    "prettier-plugin-astro": "~1.1.2",
+    "syncpack": "~15.5.0",
+    "turbo": "~2.11.15"
   },
   "engines": {
     "node": ">=24.12.0"

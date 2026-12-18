@@ -13,7 +13,7 @@
     "lint": "oxlint"
   },
   "devDependencies": {
-    "@vhs/oxlint-config": "*"
+    "@vhs/oxlint-config": "~0.0.0"
   },
   "peerDependencies": {
     "astro": "^7.4.14",

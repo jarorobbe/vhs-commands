@@ -10,15 +10,15 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@vhs/ui": "*"
+    "@vhs/ui": "0.0.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@tailwindcss/vite": "^4.3.5",
-    "@vhs/oxlint-config": "*",
-    "@vhs/typescript-config": "*",
-    "astro": "^7.4.14",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "~0.9.12",
+    "@tailwindcss/vite": "~4.3.5",
+    "@vhs/oxlint-config": "~0.0.0",
+    "@vhs/typescript-config": "~0.0.0",
+    "astro": "~7.4.14",
+    "tailwindcss": "~4.3.5",
+    "typescript": "~5.9.3"
   }
 }
