@@ -1,0 +1,29 @@
+---
+import "@vhs/ui/styles.css";
+import Button from "@vhs/ui/Button.astro";
+import Field from "@vhs/ui/Field.astro";
+import Panel from "@vhs/ui/Panel.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI playground · VHS Commands</title>
+  </head>
+  <body>
+    <main class="mx-auto max-w-xl px-6 py-14 sm:px-12">
+      <h1 class="mb-12 text-5xl font-medium tracking-tight">UI playground</h1>
+      <Panel title="Shared controls">
+        <form action="/" class="space-y-5">
+          <Field id="name" name="name" label="Name" required />
+          <div class="flex flex-wrap gap-3">
+            <Button type="submit">Submit</Button>
+            <Button disabled>Unavailable</Button>
+          </div>
+        </form>
+      </Panel>
+    </main>
+  </body>
+</html>
